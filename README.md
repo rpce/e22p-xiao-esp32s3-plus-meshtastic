@@ -5,12 +5,13 @@
 **Pomysłodawca projektu / Project originator:** Rafał Cichosz (rpc)  
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
+![Płytka v1.8.1 / PCB v1.8.1](viz_A.png)
+
 ---
 
 ## Polski
 
-Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) i płytki **Seeed XIAO ESP32-S3 Plus** (połączenia przez boczne otwory XIAO, pady od spodu nie są używane).  
-Rysunki PCB, gerbery, pliki STL podstawki do montażu w puszce.
+Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) i płytki **Seeed XIAO ESP32-S3 Plus** (połączenia przez boczne otwory XIAO, pady od spodu nie są używane). W repozytorium: wariant firmware, instrukcja montażu, projekt PCB z gerberami i pliki STL uchwytów do montażu w puszce.
 
 Wariant firmware: **`E22P-868M30S_XIAO-ESP32S3-PLUS_DIV`** (Meshtastic 2.8.x). Wariant nie ma własnego kodu w `src/` — tylko `variant.h`, `pins_arduino.h` i `platformio.ini`.
 
@@ -25,11 +26,18 @@ Pełna instrukcja montażu ze zdjęciami, tabelą połączeń, pomiarami mocy i 
 
 | Plik | Opis |
 |---|---|
-| `e22p_xiao_s3_plus_variant.patch` | wariant: `variant.h`, `pins_arduino.h`, `platformio.ini` |
+| `e22p_xiao_s3_plus_variant.patch` | wariant firmware: `variant.h`, `pins_arduino.h`, `platformio.ini` (EN przez `SX126X_POWER_EN`) — **zalecany** |
+| `e22p_xiao_s3_plus_variant_en8s.patch` | starsza wersja: EN załączany w `variant.cpp` po 8 s od startu |
 | `Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus_PL.pdf` | instrukcja montażu (PL) |
 | `Assembly_E22P-868M30S_XIAO-ESP32-S3-Plus_EN.pdf` | instrukcja montażu (EN) |
+| `E22P_XIAO_S3_Plus_v1.8.1.zip` | projekt PCB KiCad + gerbery (JLCPCB) |
+| `uchwyty_komplet.zip` | STL: klocek SMA, grzebienie przód/tył (3 warianty przesunięcia szczelin), pliki źródłowe |
+| `wspornik_sma.stl` | prosty wspornik pod gniazdo SMA (montaż bez puszki) |
+| `*.png` | schemat połączeń i podglądy 3D |
 
 ### Połączenia
+
+![Schemat połączeń](e22p_xiao_s3_plus_wiring.png)
 
 | E22P | Funkcja | XIAO | GPIO |
 |---|---|---|---|
@@ -46,8 +54,21 @@ Pełna instrukcja montażu ze zdjęciami, tabelą połączeń, pomiarami mocy i 
 
 - Rezystor 10 kΩ z EN do GND (radio wyłączone do startu firmware).
 - Przy VCC kondensatory: polimer 470 µF / 16 V, ceramiczny 10 µF, 100 nF.
-- I2C (czujnik AHT20 + BMP280): SDA = D4 (GPIO5), SCL = D5 (GPIO6), zasilanie 3,3 V z XIAO.
+- I2C (czujnik): SDA = D4 (GPIO5), SCL = D5 (GPIO6), zasilanie 3,3 V z XIAO.
 - D6 (GPIO43) wolny — przy starcie ROM wypisuje na nim log.
+
+### Płytka PCB v1.8.1
+
+Dwuwarstwowa, 40 × 73 mm, 1,6 mm FR4. Gniazdo SMA na krawędzi (Amphenol 132289), E22P lutowany SMD (wszystkie 22 piny), XIAO na goldpinach z wycięciem pod radiator, kondensatory i rezystor EN w wersji THT, ścieżka RF 50 Ω (GCPW) z przelotkami masy, mostek DIO2–T/R CTRL na płytce. Dodatkowo: otwory na przewody 5 V / GND, złącze kątowe 1×4 na czujnik SHT31 (VIN, GND, SCL, SDA) i otwór na przewód GPIO43.
+
+![Widok od spodu](viz_spod.png)
+
+### Montaż w puszce
+
+Płytka wisi na przelotce N → SMA w ściance puszki; klocek SMA (PETG) przykręcony do płytki odciąża nóżki gniazda, a dwa grzebienie przód/tył trzymają płytkę nad dnem. Grzebienie mają szczeliny co 3 mm w trzech wariantach przesunięcia (0/1/2 mm), co razem daje regulację wysokości co 1 mm. Drukować z PETG (PLA mięknie w puszce na słońcu).
+
+![Klocek SMA](podglad_klocek_sma.png)
+![Klocek SMA i grzebienie](podglad_komplet.png)
 
 ### Szybki start
 
@@ -79,8 +100,7 @@ Kontrola w logu: `Requested Tx power: 24 dBm`, `Device LoRa Tx gain: 19 dB`, `Fi
 
 ## English
 
-A Meshtastic node built from an **Ebyte E22P-868M30S** module (1 W, LNA, SAW filter) and a **Seeed XIAO ESP32-S3 Plus** board (wired to the XIAO side through-holes only; the bottom pads are not used).  
-PCB drawings, Gerbers, STL files of the mounting base for the enclosure.
+A Meshtastic node built from an **Ebyte E22P-868M30S** module (1 W, LNA, SAW filter) and a **Seeed XIAO ESP32-S3 Plus** board (wired to the XIAO side through-holes only; the bottom pads are not used). The repository contains the firmware variant, the assembly guide, the PCB design with Gerbers and STL files of holders for mounting in an enclosure.
 
 Firmware variant: **`E22P-868M30S_XIAO-ESP32S3-PLUS_DIV`** (Meshtastic 2.8.x). The variant has no custom code in `src/` — just `variant.h`, `pins_arduino.h` and `platformio.ini`.
 
@@ -95,11 +115,20 @@ Full assembly guide with photos, wiring table, power and noise floor measurement
 
 | File | Description |
 |---|---|
-| `e22p_xiao_s3_plus_variant.patch` | variant: `variant.h`, `pins_arduino.h`, `platformio.ini` |
+| `e22p_xiao_s3_plus_variant.patch` | firmware variant: `variant.h`, `pins_arduino.h`, `platformio.ini` (EN via `SX126X_POWER_EN`) — **recommended** |
+| `e22p_xiao_s3_plus_variant_en8s.patch` | older version: EN switched on in `variant.cpp` 8 s after boot |
 | `Assembly_E22P-868M30S_XIAO-ESP32-S3-Plus_EN.pdf` | assembly guide (EN) |
 | `Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus_PL.pdf` | assembly guide (PL) |
+| `E22P_XIAO_S3_Plus_v1.8.1.zip` | KiCad PCB project + Gerbers (JLCPCB) |
+| `uchwyty_komplet.zip` | STL: SMA block, front/rear combs (3 slot-offset variants), source files |
+| `wspornik_sma.stl` | simple SMA connector bracket (for use without an enclosure) |
+| `*.png` | wiring diagram and 3D previews |
 
 ### Wiring
+
+![Wiring diagram (Polish labels)](e22p_xiao_s3_plus_wiring.png)
+
+Wire colours on the diagram: biały = white, brązowy = brown, zielony = green, żółty = yellow, szary = grey, różowy = pink, niebieski = blue, czerwony = red.
 
 | E22P | Function | XIAO | GPIO |
 |---|---|---|---|
@@ -116,8 +145,21 @@ Full assembly guide with photos, wiring table, power and noise floor measurement
 
 - 10 kΩ resistor from EN to GND (radio off until the firmware starts).
 - Capacitors at VCC: 470 µF / 16 V polymer, 10 µF ceramic, 100 nF.
-- I2C (AHT20 + BMP280 sensor): SDA = D4 (GPIO5), SCL = D5 (GPIO6), 3.3 V supply from the XIAO.
+- I2C (sensor): SDA = D4 (GPIO5), SCL = D5 (GPIO6), 3.3 V supply from the XIAO.
 - D6 (GPIO43) is free — the ROM prints its boot log on it.
+
+### PCB v1.8.1
+
+Two-layer, 40 × 73 mm, 1.6 mm FR4. Edge-mount SMA connector (Amphenol 132289), E22P soldered SMD (all 22 pins), XIAO on pin headers with a cutout for a heatsink, THT capacitors and EN resistor, 50 Ω RF trace (GCPW) with ground via fences, DIO2–T/R CTRL bridge on the board. Also: holes for 5 V / GND wires, a right-angle 1×4 socket for an SHT31 sensor (VIN, GND, SCL, SDA) and a hole for a GPIO43 wire.
+
+![Bottom view](viz_spod.png)
+
+### Mounting in an enclosure
+
+The board hangs on an N → SMA bulkhead adapter in the enclosure wall; a PETG SMA block screwed to the board relieves the connector legs, and two front/rear combs hold the board above the floor. The combs have slots every 3 mm in three offset variants (0/1/2 mm), giving 1 mm height adjustment overall. Print in PETG (PLA softens in an enclosure in the sun).
+
+![SMA block](podglad_klocek_sma.png)
+![SMA block and combs](podglad_komplet.png)
 
 ### Quick start
 

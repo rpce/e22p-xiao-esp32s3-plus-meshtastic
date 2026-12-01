@@ -1,6 +1,6 @@
 # E22P-868M30S + XIAO ESP32-S3 Plus — wariant Meshtastic
 
-Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) na adapterze Bikemana „E22/RA62 SMD to DIL v.2” i płytki **Seeed XIAO ESP32-S3 Plus**. Połączenia wyłącznie przez boczne otwory XIAO.
+Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) i płytki **Seeed XIAO ESP32-S3 Plus**. PCB + STL podstawki
 
 Wariant firmware: **`E22P-868M30S_XIAO-ESP32S3-PLUS_DIV`** (Meshtastic 2.8.x).
 
@@ -19,7 +19,6 @@ Montaż E22P-868M30S + XIAO ESP32-S3 Plus (Meshtastic).pdf
 | Plik | Opis |
 |---|---|
 | `e22p_xiao_s3_plus_variant.patch` | wariant: `variant.h`, `pins_arduino.h`, `platformio.ini` |
-| `no_chat_storage.patch` | opcjonalny: przy *unmessagable* node przekazuje tekst dalej, ale go nie zapisuje |
 | `e22p_xiao_s3_plus_variant_en8s.patch` | opcjonalny: opóźnienie 8s dla EN - NIE wolno aplikować z patchem e22p_xiao_s3_plus_variant.patch jest zamienny |
 | `Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus.pdf` | instrukcja montażu |
 
@@ -30,7 +29,6 @@ git clone https://github.com/meshtastic/firmware.git meshtastic-firmware
 cd meshtastic-firmware
 git submodule update --init --recursive
 git apply ../e22p_xiao_s3_plus_variant.patch
-git apply --3way ../no_chat_storage.patch          # opcjonalnie
 pio run -e E22P-868M30S_XIAO-ESP32S3-PLUS_DIV -t upload
 ```
 

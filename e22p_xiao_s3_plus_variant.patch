@@ -42,13 +42,13 @@ index 0000000..6ba1c87
 +  -DBOARD_HAS_PSRAM
 diff --git a/variants/esp32s3/e22p_xiao_s3_plus/variant.h b/variants/esp32s3/e22p_xiao_s3_plus/variant.h
 new file mode 100644
-index 0000000..6ff87a1
+index 0000000..a0e3028
 --- /dev/null
 +++ b/variants/esp32s3/e22p_xiao_s3_plus/variant.h
 @@ -0,0 +1,36 @@
 +#pragma once
 +// E22P-868M30S_XIAO-ESP32S3-PLUS_DIV
-+// XIAO ESP32-S3 Plus + Ebyte E22P-868M30S (adapter Bikeman E22/RA62 v.2)
++// XIAO ESP32-S3 Plus + Ebyte E22P-868M30S
 +
 +#define LED_POWER 21
 +#define LED_STATE_ON 0

@@ -1,6 +1,6 @@
 diff --git a/src/platform/extra_variants/e22p_xiao_s3_plus/variant.cpp b/src/platform/extra_variants/e22p_xiao_s3_plus/variant.cpp
 new file mode 100644
-index 0000000..2fd9993
+index 0000000..66b6578
 --- /dev/null
 +++ b/src/platform/extra_variants/e22p_xiao_s3_plus/variant.cpp
 @@ -0,0 +1,15 @@
@@ -14,7 +14,7 @@ index 0000000..2fd9993
 +{
 +    pinMode(E22P_EN, OUTPUT);
 +    digitalWrite(E22P_EN, LOW);
-+    delay(8000);                   // okno jak w restarterze Bikemana
++    delay(8000);                   // okno 8 s przed wlaczeniem EN
 +    digitalWrite(E22P_EN, HIGH);   // EN stale w stanie wysokim
 +}
 +
@@ -63,13 +63,13 @@ index 0000000..6ba1c87
 +  -DBOARD_HAS_PSRAM
 diff --git a/variants/esp32s3/e22p_xiao_s3_plus/variant.h b/variants/esp32s3/e22p_xiao_s3_plus/variant.h
 new file mode 100644
-index 0000000..cbb4e6a
+index 0000000..b8bdd98
 --- /dev/null
 +++ b/variants/esp32s3/e22p_xiao_s3_plus/variant.h
 @@ -0,0 +1,36 @@
 +#pragma once
 +// E22P-868M30S_XIAO-ESP32S3-PLUS_DIV
-+// XIAO ESP32-S3 Plus + Ebyte E22P-868M30S (adapter Bikeman E22/RA62 v.2)
++// XIAO ESP32-S3 Plus + Ebyte E22P-868M30S
 +
 +#define LED_POWER 21
 +#define LED_STATE_ON 0

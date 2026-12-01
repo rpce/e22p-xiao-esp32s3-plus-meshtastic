@@ -1,6 +1,7 @@
 # E22P-868M30S + XIAO ESP32-S3 Plus — wariant Meshtastic
 
-Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) i płytki **Seeed XIAO ESP32-S3 Plus**. PCB + STL podstawki
+Node Meshtastic zbudowany z modułu **Ebyte E22P-868M30S** (1 W, LNA, filtr SAW) i płytki **Seeed XIAO ESP32-S3 Plus**.  
+Rysunki PCB, gerbery, pliki STL podstawki do montażu w puszce.
 
 Wariant firmware: **`E22P-868M30S_XIAO-ESP32S3-PLUS_DIV`** (Meshtastic 2.8.x).
 
@@ -12,14 +13,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ## Dokumentacja
 
 Pełna instrukcja montażu ze zdjęciami, tabelą połączeń, pomiarami mocy i noise floor oraz uwagami do montażu na maszcie:
-Montaż E22P-868M30S + XIAO ESP32-S3 Plus (Meshtastic).pdf
+**[Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus.pdf](Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus.pdf)**
 
 ## Zawartość repozytorium
 
 | Plik | Opis |
 |---|---|
 | `e22p_xiao_s3_plus_variant.patch` | wariant: `variant.h`, `pins_arduino.h`, `platformio.ini` |
-| `e22p_xiao_s3_plus_variant_en8s.patch` | opcjonalny: opóźnienie 8s dla EN - NIE wolno aplikować z patchem e22p_xiao_s3_plus_variant.patch jest zamienny |
 | `Montaz_E22P-868M30S_XIAO-ESP32-S3-Plus.pdf` | instrukcja montażu |
 
 ## Szybki start

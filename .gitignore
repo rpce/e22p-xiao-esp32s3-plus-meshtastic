@@ -1,0 +1,30 @@
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edytory / editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# KiCad: kopie zapasowe i pliki lokalne / backups and local files
+.history/
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+_autosave-*
+*.bak
+
+# PlatformIO / build
+.pio/
+build/
+*.bin
+*.elf
+*.map
+
+# Python
+__pycache__/
+*.pyc
